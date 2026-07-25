@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registon Jizzax — Xorijiy tillar va matematika o‘quv markazi</title>
+<meta name="description" content="Registon Jizzax o‘quv markazi: ingliz tili, matematika, nemis tili va ona tili kurslari. Kichik guruhlar, tajribali ustozlar, bepul sinov darsi.">
+<meta name="theme-color" content="#F4652B">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Registon Jizzax — o‘quv markazi">
+<meta property="og:description" content="Ingliz tili, matematika, nemis tili va ona tili kurslari. Bepul sinov darsiga yoziling.">
+<meta property="og:image" content="assets/img/logo-original.jpg">
+<meta property="og:locale" content="uz_UZ">
+
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/logo-original.jpg">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Asosiy qismga o‘tish</a>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="siteHeader">
+  <div class="container header__inner">
+    <a class="brand" href="#hero" aria-label="Registon Jizzax — bosh sahifa">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 100 100" fill="currentColor">
+          <path d="M50 64C44 44 28 28 10 30c2 18 16 30 40 34Z"/>
+          <path d="M50 64c6-20 22-36 40-34-2 18-16 30-40 34Z"/>
+          <rect x="8" y="74" width="84" height="18" rx="7"/>
+        </svg>
+      </span>
+      <span class="brand__text">
+        <strong>Registon</strong>
+        <small>Jizzax o‘quv markazi</small>
+      </span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Asosiy menyu">
+      <ul class="nav__list">
+        <li><a href="#kurslar">Kurslar</a></li>
+        <li><a href="#haqimizda">Biz haqimizda</a></li>
+        <li><a href="#ustozlar">Ustozlar</a></li>
+        <li><a href="#natijalar">Natijalar</a></li>
+        <li><a href="#savollar">Savollar</a></li>
+        <li><a href="#aloqa">Aloqa</a></li>
+      </ul>
+      <a class="btn btn--primary nav__cta" href="#aloqa">Bepul sinov darsi</a>
+    </nav>
+
+    <button class="burger" id="burger" aria-label="Menyuni ochish" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO (3D) ============ -->
+<section class="hero" id="hero">
+  <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="hero__veil" aria-hidden="true"></div>
+
+  <div class="container hero__inner">
+   <div class="hero__content">
+    <p class="hero__eyebrow reveal">Jizzax shahridagi zamonaviy o‘quv markazi</p>
+    <h1 class="hero__title reveal">
+      Bilim — <span class="hero__accent">kelajak</span> kaliti
+    </h1>
+    <p class="hero__lead reveal">
+      Ingliz tili, matematika, nemis tili va ona tili yo‘nalishlari bo‘yicha
+      kichik guruhlarda, natijaga yo‘naltirilgan ta’lim. Birinchi dars — bepul.
+    </p>
+
+    <div class="hero__actions reveal">
+      <a class="btn btn--light btn--lg" href="#aloqa">Darsga yozilish</a>
+      <a class="btn btn--ghost btn--lg" href="#kurslar">Kurslarni ko‘rish</a>
+    </div>
+
+    <ul class="hero__stats reveal" id="heroStats">
+      <li><b class="count" data-to="1200" data-suffix="+">0</b><span>o‘quvchi</span></li>
+      <li><b class="count" data-to="25" data-suffix="+">0</b><span>ustoz</span></li>
+      <li><b class="count" data-to="8" data-suffix=" yil">0</b><span>tajriba</span></li>
+      <li><b class="count" data-to="95" data-suffix="%">0</b><span>natija</span></li>
+    </ul>
+   </div>
+  </div>
+
+  <a class="hero__scroll" href="#kurslar" aria-label="Pastga o‘tish"><span></span></a>
+</section>
+
+<!-- ============ KURSLAR ============ -->
+<section class="section section--cream" id="kurslar">
+  <div class="container">
+    <header class="section__head reveal">
+      <span class="tag">Yo‘nalishlar</span>
+      <h2 class="section__title">Bizda o‘qitiladigan fanlar</h2>
+      <p class="section__lead">
+        Har bir yo‘nalish bo‘yicha daraja aniqlash testi o‘tkaziladi va o‘quvchi
+        o‘z bilim darajasiga mos guruhga biriktiriladi.
+      </p>
+    </header>
+
+    <div class="courses" id="courses">
+
+      <article class="course tilt reveal" data-color="english">
+        <div class="course__inner">
+          <div class="course__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/>
+            </svg>
+          </div>
+          <h3 class="course__title">Ingliz tili</h3>
+          <p class="course__desc">
+            Alifbodan IELTS gacha. Gapirish ko‘nikmasiga urg‘u beriladi:
+            har darsda speaking va listening amaliyoti.
+          </p>
+          <ul class="course__list">
+            <li>General English (A1–C1)</li>
+            <li>IELTS tayyorlov (6.5+ maqsadi)</li>
+            <li>Kids English (7–12 yosh)</li>
+            <li>Speaking club — haftada 1 marta, bepul</li>
+          </ul>
+          <dl class="course__meta">
+            <div><dt>Davomiyligi</dt><dd>3–9 oy</dd></div>
+            <div><dt>Guruh</dt><dd>8–12 kishi</dd></div>
+            <div><dt>Jadval</dt><dd>Haftada 3 kun</dd></div>
+          </dl>
+          <a class="course__link" href="#aloqa">Sinov darsiga yozilish <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <article class="course tilt reveal" data-color="math">
+        <div class="course__inner">
+          <div class="course__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 7h6M7 4v6M14 6h6M14 17h6M17 14v6M4.5 16.5l4 4M8.5 16.5l-4 4"/>
+            </svg>
+          </div>
+          <h3 class="course__title">Matematika</h3>
+          <p class="course__desc">
+            Maktab dasturidagi bo‘shliqlarni to‘ldirishdan olimpiada
+            masalalarigacha — bosqichma-bosqich, mustahkam asos bilan.
+          </p>
+          <ul class="course__list">
+            <li>Maktab dasturi (5–11-sinf)</li>
+            <li>Milliy sertifikat va blok testlar</li>
+            <li>Prezident maktablariga tayyorlov</li>
+            <li>Olimpiada guruhi</li>
+          </ul>
+          <dl class="course__meta">
+            <div><dt>Davomiyligi</dt><dd>4–10 oy</dd></div>
+            <div><dt>Guruh</dt><dd>10–14 kishi</dd></div>
+            <div><dt>Jadval</dt><dd>Haftada 3 kun</dd></div>
+          </dl>
+          <a class="course__link" href="#aloqa">Sinov darsiga yozilish <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <article class="course tilt reveal" data-color="german">
+        <div class="course__inner">
+          <div class="course__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 6h18M3 12h18M3 18h18"/><path d="M8 3.5 6 20.5M16 3.5l-2 17"/>
+            </svg>
+          </div>
+          <h3 class="course__title">Nemis tili</h3>
+          <p class="course__desc">
+            Germaniyada o‘qish, ishlash va Ausbildung uchun tayyorgarlik.
+            Grammatika + jonli muloqot uyg‘unligi.
+          </p>
+          <ul class="course__list">
+            <li>Deutsch A1 → B2</li>
+            <li>Goethe / telc imtihoniga tayyorlov</li>
+            <li>Ausbildung uchun suhbat amaliyoti</li>
+            <li>Nemis tili so‘zlashuv klubi</li>
+          </ul>
+          <dl class="course__meta">
+            <div><dt>Davomiyligi</dt><dd>3–8 oy</dd></div>
+            <div><dt>Guruh</dt><dd>8–12 kishi</dd></div>
+            <div><dt>Jadval</dt><dd>Haftada 3 kun</dd></div>
+          </dl>
+          <a class="course__link" href="#aloqa">Sinov darsiga yozilish <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <article class="course tilt reveal" data-color="native">
+        <div class="course__inner">
+          <div class="course__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M8 8h8M8 12h5"/>
+            </svg>
+          </div>
+          <h3 class="course__title">Ona tili</h3>
+          <p class="course__desc">
+            Savodxonlik, ifodali nutq va imlo. Abituriyentlar uchun
+            ona tili va adabiyot fanidan chuqurlashtirilgan tayyorgarlik.
+          </p>
+          <ul class="course__list">
+            <li>Ona tili va adabiyot (abituriyent)</li>
+            <li>Savodxonlik va imlo kursi</li>
+            <li>Insho va matn tahlili</li>
+            <li>Nutq madaniyati mashg‘ulotlari</li>
+          </ul>
+          <dl class="course__meta">
+            <div><dt>Davomiyligi</dt><dd>4–9 oy</dd></div>
+            <div><dt>Guruh</dt><dd>10–14 kishi</dd></div>
+            <div><dt>Jadval</dt><dd>Haftada 3 kun</dd></div>
+          </dl>
+          <a class="course__link" href="#aloqa">Sinov darsiga yozilish <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ BIZ HAQIMIZDA ============ -->
+<section class="section" id="haqimizda">
+  <div class="container about">
+    <div class="about__media reveal" aria-hidden="true">
+      <div class="cube" id="cube">
+        <span class="cube__face cube__face--front">EN</span>
+        <span class="cube__face cube__face--back">DE</span>
+        <span class="cube__face cube__face--right">π</span>
+        <span class="cube__face cube__face--left">Aa</span>
+        <span class="cube__face cube__face--top">R</span>
+        <span class="cube__face cube__face--bottom">J</span>
+      </div>
+      <div class="about__glow"></div>
+    </div>
+
+    <div class="about__body">
+      <span class="tag reveal">Biz haqimizda</span>
+      <h2 class="section__title reveal">Registon Jizzax — bilimga bo‘lgan ishonch</h2>
+      <p class="reveal">
+        Markazimiz Jizzax shahrida faoliyat yuritadi va o‘quvchilarga til hamda
+        aniq fanlar bo‘yicha puxta bilim beradi. Biz uchun asosiysi — dars
+        soatining miqdori emas, o‘quvchining real natijasi.
+      </p>
+      <p class="reveal">
+        Har bir guruh kichik saqlanadi, shu bois ustoz har bir o‘quvchi bilan
+        alohida ishlash imkoniga ega. Oyiga bir marta ota-onalar uchun ochiq
+        dars va bilim monitoringi natijalari taqdim etiladi.
+      </p>
+
+      <ul class="checks reveal">
+        <li>Daraja aniqlash testi bilan to‘g‘ri guruhga taqsimlash</li>
+        <li>Har oy nazorat testi va yozma hisobot</li>
+        <li>Dars o‘tkazib yuborilsa — qo‘shimcha mashg‘ulot</li>
+        <li>Kurs yakunida markaz sertifikati</li>
+      </ul>
+
+      <a class="btn btn--primary reveal" href="#aloqa">Biz bilan bog‘lanish</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEGA BIZ ============ -->
+<section class="section section--dark" id="nega-biz">
+  <div class="container">
+    <header class="section__head reveal">
+      <span class="tag tag--light">Afzalliklar</span>
+      <h2 class="section__title">Nega aynan Registon Jizzax?</h2>
+    </header>
+
+    <div class="features">
+      <article class="feature reveal">
+        <span class="feature__num">01</span>
+        <h3>Kichik guruhlar</h3>
+        <p>Bir guruhda 8–14 o‘quvchi. Har bir dars davomida hamma gapiradi va javob beradi.</p>
+      </article>
+      <article class="feature reveal">
+        <span class="feature__num">02</span>
+        <h3>Tajribali ustozlar</h3>
+        <p>Sertifikatlangan, o‘z fanida amaliy natija ko‘rsatgan o‘qituvchilar jamoasi.</p>
+      </article>
+      <article class="feature reveal">
+        <span class="feature__num">03</span>
+        <h3>Bepul sinov darsi</h3>
+        <p>Avval darsni ko‘ring, ustoz bilan tanishing — keyin qaror qiling.</p>
+      </article>
+      <article class="feature reveal">
+        <span class="feature__num">04</span>
+        <h3>Qulay jadval</h3>
+        <p>Ertalabki, kunduzgi va kechki smenalar. Maktab jadvaliga moslashtiriladi.</p>
+      </article>
+      <article class="feature reveal">
+        <span class="feature__num">05</span>
+        <h3>Zamonaviy sinflar</h3>
+        <p>Proyektor, audio tizim va interaktiv materiallar bilan jihozlangan xonalar.</p>
+      </article>
+      <article class="feature reveal">
+        <span class="feature__num">06</span>
+        <h3>Natija monitoringi</h3>
+        <p>Har oy test, ota-onaga hisobot. Bilim o‘sishi raqamlarda ko‘rinadi.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ USTOZLAR ============ -->
+<!-- Ustozlar ma'lumotlari NAMUNA sifatida yozilgan — haqiqiy ismlar bilan almashtiring -->
+<section class="section section--cream" id="ustozlar">
+  <div class="container">
+    <header class="section__head reveal">
+      <span class="tag">Jamoa</span>
+      <h2 class="section__title">Ustozlarimiz</h2>
+      <p class="section__lead">Bilimni sevib o‘rgatadigan, natijaga mas’ul jamoa.</p>
+    </header>
+
+    <div class="teachers">
+      <article class="teacher tilt reveal">
+        <div class="teacher__inner">
+          <div class="teacher__avatar" data-initials="A.K" aria-hidden="true"></div>
+          <h3>Ustoz ismi</h3>
+          <p class="teacher__role">Ingliz tili · IELTS</p>
+          <p class="teacher__bio">IELTS 8.0. 6 yillik tajriba, 200 dan ortiq o‘quvchi tayyorlagan.</p>
+        </div>
+      </article>
+      <article class="teacher tilt reveal">
+        <div class="teacher__inner">
+          <div class="teacher__avatar" data-initials="M.S" aria-hidden="true"></div>
+          <h3>Ustoz ismi</h3>
+          <p class="teacher__role">Matematika</p>
+          <p class="teacher__bio">Oliy toifali o‘qituvchi. Olimpiada va milliy sertifikat guruhlari.</p>
+        </div>
+      </article>
+      <article class="teacher tilt reveal">
+        <div class="teacher__inner">
+          <div class="teacher__avatar" data-initials="D.R" aria-hidden="true"></div>
+          <h3>Ustoz ismi</h3>
+          <p class="teacher__role">Nemis tili</p>
+          <p class="teacher__bio">Goethe C1. Ausbildung va o‘qish uchun hujjat topshirish bo‘yicha maslahatchi.</p>
+        </div>
+      </article>
+      <article class="teacher tilt reveal">
+        <div class="teacher__inner">
+          <div class="teacher__avatar" data-initials="N.T" aria-hidden="true"></div>
+          <h3>Ustoz ismi</h3>
+          <p class="teacher__role">Ona tili va adabiyot</p>
+          <p class="teacher__bio">Filologiya magistri. Savodxonlik va insho bo‘yicha mutaxassis.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NATIJALAR ============ -->
+<section class="section" id="natijalar">
+  <div class="container">
+    <header class="section__head reveal">
+      <span class="tag">Natijalar</span>
+      <h2 class="section__title">O‘quvchilarimiz nima deydi</h2>
+    </header>
+
+    <div class="quotes" id="quotes">
+      <blockquote class="quote is-active">
+        <p>“Bir yil oldin ingliz tilini noldan boshlagandim. Hozir IELTS’dan 6.5 oldim va universitetga hujjat topshirdim.”</p>
+        <footer><b>Sevinch</b> · IELTS guruhi</footer>
+      </blockquote>
+      <blockquote class="quote">
+        <p>“Matematikadan sinfda ortda qolayotgandim. Ustoz asosdan tushuntirib berdi, endi test to‘plamlarini o‘zim yechaman.”</p>
+        <footer><b>Jasur</b> · 10-sinf</footer>
+      </blockquote>
+      <blockquote class="quote">
+        <p>“Nemis tilidan A2 dan B1 ga chiqdim. Ausbildung uchun suhbatga ham shu yerda tayyorlandim.”</p>
+        <footer><b>Dilnoza</b> · Deutsch B1</footer>
+      </blockquote>
+      <blockquote class="quote">
+        <p>“Farzandim ona tilidan insho yozishni o‘rgandi, imlo xatolari deyarli qolmadi. Har oy hisobot berib borishadi.”</p>
+        <footer><b>Zuhra opa</b> · ota-ona</footer>
+      </blockquote>
+    </div>
+
+    <div class="quotes__dots" id="quoteDots" role="tablist" aria-label="Fikrlar"></div>
+  </div>
+</section>
+
+<!-- ============ SAVOLLAR ============ -->
+<section class="section section--cream" id="savollar">
+  <div class="container container--narrow">
+    <header class="section__head reveal">
+      <span class="tag">FAQ</span>
+      <h2 class="section__title">Ko‘p beriladigan savollar</h2>
+    </header>
+
+    <div class="faq" id="faq">
+      <details class="faq__item reveal" open>
+        <summary>Sinov darsi haqiqatan bepulmi?</summary>
+        <div class="faq__body"><p>Ha. Birinchi dars to‘liq bepul va hech qanday majburiyat yuklamaydi. Dars so‘ngida daraja aniqlash testi natijasini ham olasiz.</p></div>
+      </details>
+      <details class="faq__item reveal">
+        <summary>Guruhda nechta o‘quvchi bo‘ladi?</summary>
+        <div class="faq__body"><p>Til guruhlarida 8–12, matematika va ona tili guruhlarida 10–14 o‘quvchi. Guruh to‘lgach yangi guruh ochiladi.</p></div>
+      </details>
+      <details class="faq__item reveal">
+        <summary>Darslar qaysi kunlari bo‘ladi?</summary>
+        <div class="faq__body"><p>Haftada 3 kun: dushanba–chorshanba–juma yoki seshanba–payshanba–shanba. Ertalabki, kunduzgi va kechki smenalar mavjud.</p></div>
+      </details>
+      <details class="faq__item reveal">
+        <summary>Darsni o‘tkazib yuborsam nima bo‘ladi?</summary>
+        <div class="faq__body"><p>Ustoz bilan kelishilgan holda qo‘shimcha mashg‘ulot tashkil qilinadi yoki dars materiallari va vazifalar guruh kanalida yuboriladi.</p></div>
+      </details>
+      <details class="faq__item reveal">
+        <summary>Kurs oxirida sertifikat beriladimi?</summary>
+        <div class="faq__body"><p>Ha, yakuniy imtihondan o‘tgan o‘quvchilarga markaz sertifikati topshiriladi. Xalqaro imtihonlarga (IELTS, Goethe) esa alohida tayyorlab, ro‘yxatdan o‘tishga yordam beramiz.</p></div>
+      </details>
+      <details class="faq__item reveal">
+        <summary>To‘lov qanday amalga oshiriladi?</summary>
+        <div class="faq__body"><p>To‘lov oylik tarzda, naqd yoki plastik karta orqali qabul qilinadi. Aka-uka/opa-singil va bir vaqtda ikkita kursga yozilganlar uchun chegirmalar mavjud.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ALOQA ============ -->
+<section class="section section--dark" id="aloqa">
+  <div class="container contact">
+    <div class="contact__info">
+      <span class="tag tag--light reveal">Aloqa</span>
+      <h2 class="section__title reveal">Bepul sinov darsiga yoziling</h2>
+      <p class="reveal">
+        Ariza qoldiring — administratorimiz ish kuni davomida qo‘ng‘iroq qilib,
+        sizga mos guruh va jadvalni tanlashda yordam beradi.
+      </p>
+
+      <!-- Quyidagi ma'lumotlar NAMUNA. Haqiqiy manzil/telefon bilan almashtiring. -->
+      <ul class="contact__list reveal">
+        <li>
+          <span class="contact__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          </span>
+          <div><b>Manzil</b><p>Jizzax shahri, Sharof Rashidov ko‘chasi, 1-uy</p></div>
+        </li>
+        <li>
+          <span class="contact__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5c0-1 1-2 2-2h2l2 5-2 1c1 2 3 4 5 5l1-2 5 2v2c0 1-1 2-2 2A15 15 0 0 1 4 5Z"/></svg>
+          </span>
+          <div><b>Telefon</b><p><a href="tel:+998000000000">+998 (00) 000-00-00</a></p></div>
+        </li>
+        <li>
+          <span class="contact__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m21 4-3 16-6-4-3 3v-4l9-8-11 6-4-2Z"/></svg>
+          </span>
+          <div><b>Telegram</b><p><a href="https://t.me/" target="_blank" rel="noopener">@registon_jizzax</a></p></div>
+        </li>
+        <li>
+          <span class="contact__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </span>
+          <div><b>Ish vaqti</b><p>Dushanba–Shanba, 08:00–20:00</p></div>
+        </li>
+      </ul>
+    </div>
+
+    <form class="form reveal" id="leadForm" novalidate>
+      <h3 class="form__title">Ariza qoldirish</h3>
+
+      <div class="field">
+        <label for="name">Ism va familiya</label>
+        <input type="text" id="name" name="name" placeholder="Masalan: Aziz Karimov" autocomplete="name" required>
+        <small class="field__error" data-for="name"></small>
+      </div>
+
+      <div class="field">
+        <label for="phone">Telefon raqam</label>
+        <input type="tel" id="phone" name="phone" placeholder="+998 90 123 45 67" autocomplete="tel" required>
+        <small class="field__error" data-for="phone"></small>
+      </div>
+
+      <div class="field">
+        <label for="course">Qaysi yo‘nalish?</label>
+        <select id="course" name="course" required>
+          <option value="">— tanlang —</option>
+          <option>Ingliz tili</option>
+          <option>Matematika</option>
+          <option>Nemis tili</option>
+          <option>Ona tili</option>
+        </select>
+        <small class="field__error" data-for="course"></small>
+      </div>
+
+      <div class="field">
+        <label for="note">Qo‘shimcha izoh <span class="muted">(ixtiyoriy)</span></label>
+        <textarea id="note" name="note" rows="3" placeholder="Yosh, daraja yoki qulay vaqtingizni yozing"></textarea>
+      </div>
+
+      <button class="btn btn--primary btn--block" type="submit">Arizani yuborish</button>
+      <p class="form__note">Ma’lumotlaringiz faqat siz bilan bog‘lanish uchun ishlatiladi.</p>
+      <p class="form__success" id="formSuccess" role="status" hidden>
+        Rahmat! Arizangiz qabul qilindi — tez orada bog‘lanamiz.
+      </p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <span class="brand__mark brand__mark--lg" aria-hidden="true">
+        <svg viewBox="0 0 100 100" fill="currentColor">
+          <path d="M50 64C44 44 28 28 10 30c2 18 16 30 40 34Z"/>
+          <path d="M50 64c6-20 22-36 40-34-2 18-16 30-40 34Z"/>
+          <rect x="8" y="74" width="84" height="18" rx="7"/>
+        </svg>
+      </span>
+      <p><strong>Registon Jizzax</strong><br>o‘quv markazi</p>
+    </div>
+
+    <nav class="footer__nav" aria-label="Pastki menyu">
+      <div>
+        <h4>Kurslar</h4>
+        <ul>
+          <li><a href="#kurslar">Ingliz tili</a></li>
+          <li><a href="#kurslar">Matematika</a></li>
+          <li><a href="#kurslar">Nemis tili</a></li>
+          <li><a href="#kurslar">Ona tili</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Markaz</h4>
+        <ul>
+          <li><a href="#haqimizda">Biz haqimizda</a></li>
+          <li><a href="#ustozlar">Ustozlar</a></li>
+          <li><a href="#natijalar">Natijalar</a></li>
+          <li><a href="#savollar">Savollar</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Aloqa</h4>
+        <ul>
+          <li><a href="tel:+998000000000">+998 (00) 000-00-00</a></li>
+          <li><a href="https://t.me/" target="_blank" rel="noopener">Telegram</a></li>
+          <li><a href="#aloqa">Ariza qoldirish</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+
+  <div class="container footer__bottom">
+    <p>© <span id="year">2026</span> Registon Jizzax o‘quv markazi. Barcha huquqlar himoyalangan.</p>
+    <a href="#hero">Yuqoriga ↑</a>
+  </div>
+</footer>
+
+<script type="importmap">
+{ "imports": { "three": "./assets/vendor/three.module.min.js" } }
+</script>
+<script type="module" src="assets/js/scene.js"></script>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
