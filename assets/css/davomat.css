@@ -1,0 +1,145 @@
+/* =========================================================
+   Davomat sahifasi (admin.css ustiga qo'shimcha)
+   ========================================================= */
+
+.pane__title{ margin:30px 0 10px; font-size:1.1rem; }
+
+/* ============ YUQORI PANEL ============ */
+.cam-bar{
+  display:grid; gap:14px; align-items:end;
+  grid-template-columns:2fr 1fr auto;
+  padding:18px 20px; margin-bottom:18px;
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+}
+.cam-bar__btn{ display:flex; }
+
+/* ============ KAMERA ============ */
+.cam-wrap{
+  position:relative; overflow:hidden;
+  border-radius:var(--radius); background:#120A05;
+  aspect-ratio:4 / 3; max-height:62vh; margin-bottom:18px;
+}
+.cam-wrap video{
+  width:100%; height:100%; object-fit:cover; display:block;
+  transform:scaleX(-1);           /* oyna kabi ko'rinishi uchun */
+}
+.cam-wrap canvas{
+  position:absolute; inset:0; width:100%; height:100%;
+  transform:scaleX(-1);
+}
+.cam-hud{
+  position:absolute; left:14px; bottom:14px;
+  padding:8px 16px; border-radius:999px;
+  background:rgba(0,0,0,.6); color:#fff; font-size:.85rem; font-weight:600;
+  backdrop-filter:blur(6px);
+}
+
+.recognized{
+  display:flex; align-items:center; gap:16px;
+  padding:16px 20px; margin-bottom:22px;
+  background:#E8F6EC; border:1px solid #B7E0C2; border-radius:var(--radius);
+  animation:pop .35s cubic-bezier(.22,.85,.3,1);
+}
+.recognized img{
+  width:64px; height:64px; border-radius:50%; object-fit:cover; flex:none;
+  border:3px solid #fff; box-shadow:0 4px 14px rgba(0,0,0,.15);
+}
+.recognized b{ display:block; font-size:1.15rem; color:#14571F; }
+.recognized span{ font-size:.9rem; color:#3D7A4A; }
+@keyframes pop{ from{ opacity:0; transform:translateY(10px) scale(.97); } }
+
+/* ============ GURUH RO'YXATI ============ */
+.roster{ display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); }
+.roster__item{
+  display:flex; align-items:center; gap:12px;
+  padding:11px 14px; background:#fff;
+  border:1.5px solid var(--line); border-radius:var(--radius);
+  cursor:pointer; text-align:left; font:inherit; color:inherit;
+  transition:border-color .2s, background .2s;
+}
+.roster__item:hover{ border-color:var(--orange); }
+.roster__item.is-present{ background:#EDF9F0; border-color:#8FCEA1; }
+.roster__ava{
+  width:44px; height:44px; border-radius:50%; flex:none; object-fit:cover;
+  background:linear-gradient(145deg,#FF8B54,var(--orange-dark));
+  display:grid; place-items:center; color:#fff; font-weight:800; font-size:.9rem;
+}
+.roster__name{ flex:1; font-weight:600; font-size:.95rem; line-height:1.25; }
+.roster__mark{
+  flex:none; width:26px; height:26px; border-radius:50%;
+  border:2px solid var(--line); display:grid; place-items:center;
+  font-size:.8rem; color:transparent;
+}
+.roster__item.is-present .roster__mark{
+  background:#2E9E4F; border-color:#2E9E4F; color:#fff;
+}
+.roster__empty{ padding:28px; text-align:center; color:var(--muted); background:#fff; border-radius:var(--radius); }
+
+/* ============ SURATGA OLISH ============ */
+.shoot{ display:grid; gap:18px; grid-template-columns:220px 1fr; align-items:start; margin-top:6px; }
+.shoot__cam{
+  position:relative; aspect-ratio:1; border-radius:var(--radius); overflow:hidden;
+  background:#120A05; display:grid; place-items:center;
+}
+.shoot__cam video,.shoot__cam img{ width:100%; height:100%; object-fit:cover; display:block; }
+.shoot__cam video{ transform:scaleX(-1); }
+.shoot__empty{ position:absolute; color:rgba(255,255,255,.5); font-size:.86rem; }
+.shoot__actions{ display:flex; flex-wrap:wrap; gap:10px; align-items:flex-start; }
+.shoot__actions label.btn{ margin:0; }
+.shoot__status{
+  flex-basis:100%; margin:4px 0 0; font-size:.86rem; color:var(--muted);
+}
+.shoot__status.is-ok{ color:var(--ok); font-weight:600; }
+.shoot__status.is-err{ color:var(--err); font-weight:600; }
+
+.consent{
+  display:flex; gap:11px; align-items:flex-start;
+  margin-top:18px; padding:14px 16px;
+  background:var(--cream); border-radius:12px; font-size:.88rem; font-weight:400;
+  color:var(--ink-2); cursor:pointer;
+}
+.consent input{ width:18px; height:18px; flex:none; margin-top:2px; }
+
+/* ============ O'QUVCHILAR RO'YXATI ============ */
+.students{ display:grid; gap:14px; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); }
+.student{
+  display:flex; gap:14px; align-items:center;
+  padding:14px; background:#fff;
+  border:1px solid var(--line); border-radius:var(--radius);
+}
+.student__ava{
+  width:56px; height:56px; border-radius:50%; flex:none; object-fit:cover;
+  background:linear-gradient(145deg,#FF8B54,var(--orange-dark));
+  display:grid; place-items:center; color:#fff; font-weight:800;
+}
+.student__info{ flex:1; min-width:0; }
+.student__info b{ display:block; font-size:.98rem; }
+.student__info span{ display:block; font-size:.83rem; color:var(--muted); }
+.student__face{
+  display:inline-block; margin-top:3px; padding:2px 8px; border-radius:999px;
+  font-size:.72rem; font-weight:700;
+}
+.student__face.yes{ background:#E7F6EA; color:var(--ok); }
+.student__face.no{ background:#FDECEC; color:var(--err); }
+
+/* ============ HISOBOT ============ */
+.report-sum{
+  display:flex; flex-wrap:wrap; gap:14px; margin-bottom:18px;
+}
+.report-sum div{
+  flex:1; min-width:130px; padding:16px 18px;
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+}
+.report-sum b{ display:block; font-size:1.7rem; letter-spacing:-.03em; }
+.report-sum span{ font-size:.84rem; color:var(--muted); }
+.report-sum .ok b{ color:var(--ok); }
+.report-sum .no b{ color:var(--err); }
+
+/* ============ MOSLASHUVCHANLIK ============ */
+@media (max-width:820px){
+  .cam-bar{ grid-template-columns:1fr; }
+  .cam-bar__btn .btn{ width:100%; }
+  .shoot{ grid-template-columns:1fr; }
+  .shoot__cam{ max-width:260px; }
+  .cam-wrap{ aspect-ratio:3 / 4; max-height:70vh; }
+}
