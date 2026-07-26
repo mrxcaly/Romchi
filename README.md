@@ -7,6 +7,12 @@ hajmli shaklda, atrofida aylanuvchi halqalar, suzuvchi geometrik figuralar va
 
 Yo‘nalishlar: **ingliz tili, matematika, nemis tili, ona tili**.
 
+Sayt **uch tilda**: o‘zbek, rus va ingliz. Til brauzer sozlamasidan avtomatik
+aniqlanadi va tanlov `localStorage`da saqlanadi.
+
+**Bo‘limlar:** hero (3D) · kurslar · narxlar · dars jadvali · biz haqimizda ·
+afzalliklar · ustozlar · galereya · o‘quvchilar fikri · FAQ · aloqa + xarita.
+
 ---
 
 ## Tez ishga tushirish
@@ -30,9 +36,11 @@ So‘ng brauzerda: <http://localhost:8123>
 └── assets/
     ├── css/style.css              # butun dizayn, moslashuvchanlik, animatsiyalar
     ├── js/scene.js                # Three.js 3D hero sahnasi
-    ├── js/main.js                 # menyu, scroll animatsiyalar, karusel, forma
+    ├── js/i18n.js                 # uz / ru / en lug'ati — MATNLAR SHU YERDA
+    ├── js/main.js                 # til, menyu, jadval filtri, galereya, forma
     ├── img/favicon.svg            # logotip belgisi (SVG)
     ├── img/logo-original.jpg      # asl logotip rasmi
+    ├── img/gallery/               # galereya suratlari shu yerga
     └── vendor/three.module.min.js # Three.js r169 (loyiha ichida, CDN talab qilinmaydi)
 ```
 
@@ -52,6 +60,50 @@ Quyidagi ma’lumotlar **namuna** sifatida yozilgan, ularni haqiqiysi bilan alma
 | Statistika: 1200+ o‘quvchi, 25+ ustoz, 8 yil, 95% | `index.html` — `.hero__stats` (`data-to` atributi) |
 | O‘quvchilar fikrlari | `index.html` — `#natijalar` |
 | Kurs davomiyligi va guruh hajmi | `index.html` — `#kurslar`, `.course__meta` |
+| **Narxlar** (450 000 / 600 000 / 400 000 / 350 000) va chegirmalar | `index.html` — `#narxlar` |
+| **Dars jadvali**: guruhlar, kunlar, vaqt, bo‘sh joy | `index.html` — `#jadval` |
+| Xarita joylashuvi (hozir umumiy “Jizzax”) | `index.html` — `.map` bo‘limidagi `iframe src` va havola |
+
+### Matnni tarjimasi bilan birga o‘zgartirish
+
+Sahifadagi deyarli barcha matn `assets/js/i18n.js` faylidagi lug‘atdan olinadi.
+Masalan telefon yonidagi “Manzil” so‘zini o‘zgartirmoqchi bo‘lsangiz, HTML’ni emas,
+lug‘atdagi `contact.addrV` kalitini uchala tilda tahrirlaysiz:
+
+```js
+uz: { "contact.addrV": "Jizzax shahri, ... ko‘chasi, 12-uy" },
+ru: { "contact.addrV": "г. Джизак, ул. ..., 12" },
+en: { "contact.addrV": "Jizzax, ... street 12" }
+```
+
+HTML’dagi matn faqat zaxira (JavaScript o‘chirilgan holat) uchun qoladi.
+
+### Galereyaga surat qo‘shish
+
+1. Suratlarni `assets/img/gallery/` papkasiga soling (masalan `1.jpg`)
+2. `index.html` dagi galereya elementini shunday o‘zgartiring:
+
+```html
+<figure class="gallery__item" data-full="assets/img/gallery/1.jpg">
+  <img src="assets/img/gallery/1.jpg" alt="Ingliz tili darsi">
+  <figcaption data-i18n="gal.1">Ingliz tili darsi</figcaption>
+</figure>
+```
+
+`data-full` qo‘shilgan surat bosilganda kattalashib ochiladi (lightbox).
+Surat qo‘shilmagan elementlar shunchaki rangli plashka bo‘lib turadi.
+
+### Dars jadvalini yangilash
+
+`#jadval` bo‘limidagi `<tr>` qatorlari. Har bir qatorda:
+`data-course="en|math|de|uz"` (filtr uchun) va bo‘sh joy uchun
+`seats--free` (yashil), `seats--low` (sariq), `seats--none` (qizil, “To‘lgan”).
+
+### Saytni faqat o‘zbek tilida ochish
+
+`assets/js/main.js` ichidagi `detectLang()` funksiyasining birinchi qatoriga
+`return 'uz';` yozsangiz, sayt doim o‘zbek tilida ochiladi (foydalanuvchi
+baribir qo‘lda almashtira oladi).
 
 ## Ariza formasini ulash
 
@@ -77,6 +129,13 @@ await fetch('https://api.telegram.org/bot<TOKEN>/sendMessage', {
 > Diqqat: bot tokeni brauzer kodida ochiq qoladi. Xavfsizroq variant — arizani
 > o‘z serveringizdagi kichik endpoint’ga (yoki Google Forms / Formspree kabi
 > xizmatga) yuborish, token esa server tomonida saqlanishi.
+
+## Xarita
+
+Xarita Google Maps embed orqali ishlaydi va **internet talab qiladi**.
+Aniq joylashuvni ko‘rsatish uchun `index.html` dagi iframe manzilidagi
+`q=Jizzax%2C%20Uzbekistan` qismini o‘z manzilingiz yoki koordinatangiz bilan
+almashtiring, masalan: `q=40.1158,67.8422`.
 
 ## GitHub Pages’ga joylash
 

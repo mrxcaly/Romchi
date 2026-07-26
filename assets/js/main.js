@@ -1,18 +1,93 @@
 /* =========================================================
    Registon Jizzax — interfeys logikasi
-   Menyu, scroll animatsiyalari, sanoqchilar, 3D tilt,
-   fikrlar karuseli va ariza formasi
+   Til almashtirish, menyu, scroll animatsiyalari, sanoqchilar,
+   3D tilt, jadval filtri, galereya, fikrlar va ariza formasi
    ========================================================= */
 (function () {
   'use strict';
 
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var DICT = window.I18N || {};
+  var lang = 'uz';
 
-  /* ---------- Yil ---------- */
+  /* ============ TIL ============ */
+
+  function t(key) {
+    var d = DICT[lang] || {};
+    return Object.prototype.hasOwnProperty.call(d, key) ? d[key] : key;
+  }
+
+  function detectLang() {
+    var saved = null;
+    try { saved = localStorage.getItem('registon-lang'); } catch (e) {}
+    if (saved && DICT[saved]) return saved;
+
+    var nav = (navigator.language || 'uz').slice(0, 2).toLowerCase();
+    if (nav === 'ru') return 'ru';
+    if (nav === 'en') return 'en';
+    return 'uz';
+  }
+
+  function applyLang(next) {
+    if (!DICT[next]) next = 'uz';
+    lang = next;
+    document.documentElement.lang = next === 'uz' ? 'uz' : next;
+
+    try { localStorage.setItem('registon-lang', next); } catch (e) {}
+
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      el.textContent = t(el.dataset.i18n);
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
+      el.innerHTML = t(el.dataset.i18nHtml);
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(function (el) {
+      el.placeholder = t(el.dataset.i18nPh);
+    });
+    document.querySelectorAll('[data-i18n-content]').forEach(function (el) {
+      el.setAttribute('content', t(el.dataset.i18nContent));
+    });
+    /* Jadvalning mobil ko'rinishidagi ustun nomlari */
+    document.querySelectorAll('[data-th]').forEach(function (el) {
+      el.setAttribute('data-label', t(el.dataset.th));
+    });
+    /* Sanoqchi qo'shimchasi (masalan " yil" / " лет" / " years") */
+    document.querySelectorAll('[data-suffix-i18n]').forEach(function (el) {
+      el.dataset.suffix = t(el.dataset.suffixI18n);
+    });
+
+    document.querySelectorAll('.lang__btn').forEach(function (b) {
+      var on = b.dataset.lang === next;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+
+    /* Til o'zgarganda sanoqchilarni qayta chizish */
+    document.querySelectorAll('.count').forEach(function (el) {
+      if (el.dataset.done === '1') {
+        el.textContent = el.dataset.to + (el.dataset.suffix || '');
+      }
+    });
+
+    /* Formadagi ochiq xatoliklarni yangi tilda ko'rsatish */
+    document.querySelectorAll('.field.is-invalid').forEach(function (f) {
+      var input = f.querySelector('input,select');
+      var slot = f.querySelector('.field__error');
+      if (input && slot && input.dataset.errKey) slot.textContent = t(input.dataset.errKey);
+    });
+  }
+
+  document.querySelectorAll('.lang__btn').forEach(function (b) {
+    b.addEventListener('click', function () { applyLang(b.dataset.lang); });
+  });
+
+  applyLang(detectLang());
+
+  /* ============ YIL ============ */
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 
-  /* ---------- Header holati ---------- */
+  /* ============ HEADER HOLATI ============ */
   var header = document.getElementById('siteHeader');
   function onScroll() {
     if (header) header.classList.toggle('is-stuck', window.scrollY > 40);
@@ -20,9 +95,9 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* ---------- Mobil menyu ---------- */
+  /* ============ MOBIL MENYU ============ */
   var burger = document.getElementById('burger');
-  var nav    = document.getElementById('nav');
+  var nav = document.getElementById('nav');
 
   function closeNav() {
     if (!nav) return;
@@ -45,7 +120,7 @@
     });
   }
 
-  /* ---------- Scroll bilan paydo bo'lish ---------- */
+  /* ============ SCROLL BILAN PAYDO BO'LISH ============ */
   var revealables = document.querySelectorAll('.reveal');
 
   if (reduced || !('IntersectionObserver' in window)) {
@@ -58,24 +133,25 @@
         revealObserver.unobserve(entry.target);
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
-
     revealables.forEach(function (el) { revealObserver.observe(el); });
   }
 
-  /* ---------- Raqamli sanoqchilar ---------- */
+  /* ============ RAQAMLI SANOQCHILAR ============ */
   var counters = document.querySelectorAll('.count');
 
   function runCounter(el) {
     var target = parseInt(el.dataset.to, 10) || 0;
-    var suffix = el.dataset.suffix || '';
-    if (reduced) { el.textContent = target + suffix; return; }
+    var suffix = function () { return el.dataset.suffix || ''; };
+    el.dataset.done = '1';
+
+    if (reduced) { el.textContent = target + suffix(); return; }
 
     var duration = 1600, start = null;
     function step(ts) {
       if (start === null) start = ts;
       var p = Math.min((ts - start) / duration, 1);
       var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(target * eased) + suffix;
+      el.textContent = Math.round(target * eased) + suffix();
       if (p < 1) requestAnimationFrame(step);
     }
     requestAnimationFrame(step);
@@ -94,7 +170,7 @@
     counters.forEach(runCounter);
   }
 
-  /* ---------- Kartalar uchun 3D tilt ---------- */
+  /* ============ KARTALAR UCHUN 3D TILT ============ */
   var canHover = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
 
   if (canHover && !reduced) {
@@ -114,14 +190,93 @@
             'rotateY(' + (x * 12).toFixed(2) + 'deg) rotateX(' + (-y * 12).toFixed(2) + 'deg) translateZ(14px)';
         });
       });
+      card.addEventListener('pointerleave', function () { inner.style.transform = ''; });
+    });
+  }
 
-      card.addEventListener('pointerleave', function () {
-        inner.style.transform = '';
+  /* ============ DARS JADVALI FILTRI ============ */
+  var filters = document.getElementById('filters');
+  var scheduleBody = document.getElementById('scheduleBody');
+  var scheduleEmpty = document.getElementById('scheduleEmpty');
+
+  if (filters && scheduleBody) {
+    filters.addEventListener('click', function (e) {
+      var btn = e.target.closest('.filter');
+      if (!btn) return;
+
+      filters.querySelectorAll('.filter').forEach(function (b) {
+        b.classList.toggle('is-active', b === btn);
+      });
+
+      var value = btn.dataset.filter;
+      var shown = 0;
+
+      Array.prototype.forEach.call(scheduleBody.rows, function (row) {
+        var ok = value === 'all' || row.dataset.course === value;
+        row.hidden = !ok;
+        if (ok) shown++;
+      });
+
+      if (scheduleEmpty) scheduleEmpty.hidden = shown > 0;
+    });
+  }
+
+  /* ============ GALEREYA + LIGHTBOX ============ */
+  var lightbox = document.getElementById('lightbox');
+  var lightboxImg = document.getElementById('lightboxImg');
+  var lightboxClose = document.getElementById('lightboxClose');
+  var lastFocused = null;
+
+  function openLightbox(src, alt) {
+    if (!lightbox || !lightboxImg) return;
+    lastFocused = document.activeElement;
+    lightboxImg.src = src;
+    lightboxImg.alt = alt || '';
+    lightbox.hidden = false;
+    document.body.classList.add('nav-open');
+    if (lightboxClose) lightboxClose.focus();
+  }
+
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.hidden = true;
+    lightboxImg.src = '';
+    document.body.classList.remove('nav-open');
+    if (lastFocused) lastFocused.focus();
+  }
+
+  var gallery = document.getElementById('gallery');
+  if (gallery) {
+    /* Surat qo'shilgan elementlargina bosiladi */
+    gallery.querySelectorAll('.gallery__item').forEach(function (item) {
+      var img = item.querySelector('img');
+      var full = item.dataset.full || (img && img.src);
+      if (!full) return;
+
+      item.classList.add('is-clickable');
+      item.tabIndex = 0;
+      item.setAttribute('role', 'button');
+
+      function open() {
+        openLightbox(full, img ? img.alt : '');
+      }
+      item.addEventListener('click', open);
+      item.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
       });
     });
   }
 
-  /* ---------- Fikrlar karuseli ---------- */
+  if (lightbox) {
+    lightbox.addEventListener('click', function (e) {
+      if (e.target === lightbox || e.target === lightboxClose) closeLightbox();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !lightbox.hidden) closeLightbox();
+    });
+  }
+
+  /* ============ FIKRLAR KARUSELI ============ */
   var quotes = Array.prototype.slice.call(document.querySelectorAll('#quotes .quote'));
   var dotsBox = document.getElementById('quoteDots');
 
@@ -132,7 +287,7 @@
       var b = document.createElement('button');
       b.type = 'button';
       b.setAttribute('role', 'tab');
-      b.setAttribute('aria-label', (i + 1) + '-fikr');
+      b.setAttribute('aria-label', String(i + 1));
       b.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
       b.addEventListener('click', function () { show(i); restart(); });
       dotsBox.appendChild(b);
@@ -152,13 +307,12 @@
     }
 
     restart();
-
     var quotesBox = document.getElementById('quotes');
     quotesBox.addEventListener('pointerenter', function () { clearInterval(timer); });
     quotesBox.addEventListener('pointerleave', restart);
   }
 
-  /* ---------- Faol menyu havolasi ---------- */
+  /* ============ FAOL MENYU HAVOLASI ============ */
   var sections = document.querySelectorAll('main section[id]');
   var navLinks = document.querySelectorAll('.nav__list a');
 
@@ -175,33 +329,34 @@
     sections.forEach(function (s) { navObserver.observe(s); });
   }
 
-  /* ---------- Ariza formasi ---------- */
+  /* ============ ARIZA FORMASI ============ */
   var form = document.getElementById('leadForm');
 
   if (form) {
     var success = document.getElementById('formSuccess');
 
-    function setError(input, message) {
+    function setError(input, key) {
       var field = input.closest('.field');
-      var slot  = form.querySelector('.field__error[data-for="' + input.id + '"]');
-      field.classList.toggle('is-invalid', !!message);
-      if (slot) slot.textContent = message || '';
-      input.setAttribute('aria-invalid', message ? 'true' : 'false');
-      return !message;
+      var slot = form.querySelector('.field__error[data-for="' + input.id + '"]');
+      field.classList.toggle('is-invalid', !!key);
+      if (key) { input.dataset.errKey = key; } else { delete input.dataset.errKey; }
+      if (slot) slot.textContent = key ? t(key) : '';
+      input.setAttribute('aria-invalid', key ? 'true' : 'false');
+      return !key;
     }
 
     function validate() {
       var ok = true;
 
       var name = form.querySelector('#name');
-      ok = setError(name, name.value.trim().length < 3 ? 'Ism va familiyani to‘liq yozing.' : '') && ok;
+      ok = setError(name, name.value.trim().length < 3 ? 'form.err.name' : '') && ok;
 
       var phone = form.querySelector('#phone');
       var digits = phone.value.replace(/\D/g, '');
-      ok = setError(phone, digits.length < 9 ? 'Telefon raqamni to‘g‘ri kiriting.' : '') && ok;
+      ok = setError(phone, digits.length < 9 ? 'form.err.phone' : '') && ok;
 
       var course = form.querySelector('#course');
-      ok = setError(course, course.value ? '' : 'Yo‘nalishni tanlang.') && ok;
+      ok = setError(course, course.value ? '' : 'form.err.course') && ok;
 
       return ok;
     }
@@ -214,8 +369,9 @@
         return;
       }
 
-      /* Bu yerda ariza serverga/Telegram botga yuboriladi.
-         Hozircha faqat muvaffaqiyat xabari ko'rsatiladi — README'ga qarang. */
+      /* --- Arizani yuborish joyi ---
+         Hozircha faqat muvaffaqiyat xabari ko'rsatiladi.
+         Telegram botga yoki serverga ulash uchun README'ga qarang. */
       if (success) {
         success.hidden = false;
         success.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
@@ -224,22 +380,22 @@
       setTimeout(function () { if (success) success.hidden = true; }, 8000);
     });
 
-    /* Kiritish paytida xatoni tozalash */
     form.addEventListener('input', function (e) {
       var field = e.target.closest('.field');
       if (field && field.classList.contains('is-invalid')) {
         field.classList.remove('is-invalid');
+        delete e.target.dataset.errKey;
         var slot = form.querySelector('.field__error[data-for="' + e.target.id + '"]');
         if (slot) slot.textContent = '';
       }
     });
 
-    /* Telefon raqamni avtomatik formatlash: +998 90 123 45 67 */
+    /* Telefon raqamni formatlash: +998 90 123 45 67 */
     var phoneInput = form.querySelector('#phone');
     if (phoneInput) {
       phoneInput.addEventListener('input', function () {
         var d = phoneInput.value.replace(/\D/g, '').slice(0, 12);
-        if (d.startsWith('998')) d = d.slice(3);
+        if (d.indexOf('998') === 0) d = d.slice(3);
         var parts = ['+998'];
         if (d.length) parts.push(d.slice(0, 2));
         if (d.length > 2) parts.push(d.slice(2, 5));
@@ -253,14 +409,32 @@
     }
   }
 
-  /* ---------- Kurs kartasidagi havola formadagi tanlovni to'ldiradi ---------- */
+  /* ============ KURS HAVOLASI FORMANI TO'LDIRADI ============ */
   document.querySelectorAll('.course__link').forEach(function (link) {
     link.addEventListener('click', function () {
-      var title = link.closest('.course').querySelector('.course__title').textContent.trim();
+      var card = link.closest('.course');
+      var key = card.querySelector('.course__title').dataset.i18n;
+      var select = document.getElementById('course');
+      if (!select || !key) return;
+      Array.prototype.forEach.call(select.options, function (opt) {
+        if (opt.dataset.i18n === key) select.value = opt.value;
+      });
+    });
+  });
+
+  /* Narx kartasidagi "Tanlash" tugmasi ham formani to'ldiradi */
+  document.querySelectorAll('.price').forEach(function (card) {
+    var btn = card.querySelector('a.btn');
+    var nameEl = card.querySelector('.price__name');
+    if (!btn || !nameEl) return;
+    btn.addEventListener('click', function () {
+      var key = nameEl.dataset.i18n;
       var select = document.getElementById('course');
       if (!select) return;
-      Array.prototype.slice.call(select.options).forEach(function (opt) {
-        if (opt.text === title) select.value = opt.value || opt.text;
+      if (key === 'prices.ielts') key = 'course.en.name';
+      if (key === 'prices.langs') key = 'course.de.name';
+      Array.prototype.forEach.call(select.options, function (opt) {
+        if (opt.dataset.i18n === key) select.value = opt.value;
       });
     });
   });
