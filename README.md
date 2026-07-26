@@ -16,9 +16,6 @@ afzalliklar · ustozlar · galereya · o‘quvchilar fikri · FAQ · aloqa + xar
 Saytda **admin panel** bor (`/admin.html`): narx, jadval, ustozlar, aloqa
 ma’lumotlari va galereyani kod bilan ishlamasdan tahrirlash mumkin.
 
-Alohida **davomat tizimi** ham bor (`/davomat.html`): o‘quvchi kameraga
-qaraganda tizim uni tanib, “keldi” deb belgilaydi.
-
 ---
 
 ## Tez ishga tushirish
@@ -40,16 +37,11 @@ So‘ng brauzerda: <http://localhost:8123>
 ```
 ├── index.html                     # saytning o‘zi
 ├── admin.html                     # ADMIN PANEL
-├── davomat.html                   # DAVOMAT (yuzni tanish)
 ├── content.json                   # sayt ma'lumotlari (panel shu faylni tahrirlaydi)
-├── docs/apps-script.gs            # arizalar + davomat uchun Google Apps Script kodi
+├── docs/apps-script.gs            # arizalarni qabul qiluvchi Google Apps Script kodi
 └── assets/
     ├── css/style.css              # sayt dizayni
     ├── css/admin.css              # admin panel dizayni
-    ├── css/davomat.css            # davomat sahifasi dizayni
-    ├── js/davomat.js              # davomat mantiqi + yuzni tanish
-    ├── models/                    # yuzni tanish modellari (~7 MB)
-    ├── vendor/face-api/           # face-api.js kutubxonasi
     ├── js/scene.js                # Three.js 3D hero sahnasi
     ├── js/i18n.js                 # uz / ru / en lug'ati — statik matnlar
     ├── js/content.js              # content.json'ni yuklab, bo‘limlarni to‘ldiradi
@@ -184,63 +176,6 @@ Shundan keyin **Arizalar** bo‘limida maxfiy so‘zni kiritib ro‘yxatni ko‘
 
 > Bot tokeni Apps Script ichida qoladi — saytda ko‘rinmaydi, shuning uchun xavfsiz.
 
-## Davomat tizimi (yuzni tanish)
-
-Manzil: **`<sayt>/davomat.html`**
-
-O‘quvchi kameraga qaraydi — tizim uni tanib, o‘sha kun uchun **“keldi”**
-deb belgilaydi. Ustozlar bittalab tekshirib chiqmaydi.
-
-### Ma’lumotlar qayerda saqlanadi
-
-| Nima | Qayerda | Kim ko‘radi |
-|---|---|---|
-| O‘quvchi ismi, surati, yuz belgilari, davomat | **Yopiq Google Sheets** jadvalingiz | Faqat siz va maxfiy kalitni bilganlar |
-| Sayt matnlari, narxlar, jadval | `content.json` (GitHub) | Hamma |
-
-**O‘quvchilarning surati va ismi GitHub’ga hech qachon yozilmaydi.**
-Repozitoriya ochiq bo‘lgani uchun bu qat’iy qoida — kodga o‘quvchi
-ma’lumotini qo‘lda qo‘shmang.
-
-Yuzni tanish **brauzerning o‘zida** bajariladi: surat hech qanday
-uchinchi tomon xizmatiga yuborilmaydi. Jadvalda suratning kichik nusxasi
-va 128 ta raqamdan iborat “yuz belgisi” saqlanadi.
-
-### Ishga tushirish
-
-1. Yuqoridagi Apps Script’ni o‘rnating (u ham arizalar, ham davomat uchun ishlaydi).
-   Kodni yangilagan bo‘lsangiz: **Deploy → Manage deployments → Edit → Deploy**
-2. `davomat.html` sahifasini oching
-3. **Tizim havolasi** — Apps Script Web app URL, **Maxfiy kalit** — koddagi `SECRET`
-4. **O‘quvchilar** bo‘limidan har bir o‘quvchini qo‘shing:
-   ism, guruh, ota-ona telefoni va surat (kameradan yoki fayldan)
-5. Har kuni **Kamera** bo‘limini ochib, guruhni tanlab, kamerani yoqing
-
-### Nimalarga e’tibor berish kerak
-
-- **Kamera faqat HTTPS’da ishlaydi.** GitHub Pages HTTPS beradi, muammo yo‘q.
-  Kompyuterda sinash uchun `http://localhost` ham yaraydi.
-- **Birinchi ochilishda ~7 MB model yuklanadi.** Keyin brauzer keshidan olinadi.
-- **Surat sifati muhim.** Yorug‘ joyda, yuz to‘liq ko‘rinadigan holda oling.
-  Yuz topilmasa tizim ogohlantiradi va saqlashga ruxsat bermaydi.
-- **Kamera xato qilishi mumkin** — bir xil qiyofadagi bolalar, ko‘zoynak,
-  niqob, qorong‘i xona. Shuning uchun **qo‘lda belgilash** har doim ochiq
-  turadi: guruh ro‘yxatidagi ismni bosish kifoya.
-- **Rozilik.** Bola suratini va yuz belgilarini saqlash uchun ota-onadan
-  rozilik olish shart — tizim buni tasdiqlamaguningizcha saqlamaydi.
-  Yozma rozilik varaqasini ham yig‘ib borishni tavsiya qilaman.
-- Aniqlikni sozlash: `assets/js/davomat.js` dagi `MATCH_THRESHOLD`
-  (hozir `0.45`). Kichraytirilsa qattiqroq tekshiradi (kamroq xato tanish,
-  ko‘proq “tanimadi”), kattalashtirilsa aksincha.
-
-### Davomat sahifasi bo‘limlari
-
-| Bo‘lim | Nima qilinadi |
-|---|---|
-| **Kamera** | Guruh + sana tanlanadi, kamera yoqiladi, tanilganlar avtomatik belgilanadi. Pastda guruh ro‘yxati — qo‘lda ham belgilash mumkin |
-| **O‘quvchilar** | Yangi o‘quvchi qo‘shish (ism, guruh, telefon, surat), qidirish, o‘chirish |
-| **Hisobot** | Sana va guruh bo‘yicha: nechta keldi, nechta kelmadi, kim qachon va qaysi usulda belgilangan |
-
 ## Ariza formasini qo‘lda ulash (ixtiyoriy)
 
 Yuqoridagi Apps Script usuli o‘rniga boshqa xizmatdan foydalanmoqchi bo‘lsangiz,
@@ -296,4 +231,3 @@ Sayt statik bo‘lgani uchun qo‘shimcha build qadamlari kerak emas.
 ---
 
 Three.js — MIT litsenziyasi ostida (`assets/vendor/THREE-LICENSE.txt`).
-face-api.js — MIT litsenziyasi ostida (`assets/vendor/face-api/FACE-API-LICENSE.txt`).
