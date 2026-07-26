@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin panel — Registon Jizzax</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+
+<!-- ============ KIRISH ============ -->
+<section class="login" id="login">
+  <form class="login__box" id="loginForm">
+    <span class="login__mark" aria-hidden="true">
+      <svg viewBox="0 0 100 100" fill="currentColor">
+        <path d="M50 64C44 44 28 28 10 30c2 18 16 30 40 34Z"/>
+        <path d="M50 64c6-20 22-36 40-34-2 18-16 30-40 34Z"/>
+        <rect x="8" y="74" width="84" height="18" rx="7"/>
+      </svg>
+    </span>
+    <h1>Admin panel</h1>
+    <p class="login__sub">Registon Jizzax o‘quv markazi</p>
+
+    <label for="token">GitHub token</label>
+    <input type="password" id="token" placeholder="github_pat_..." autocomplete="current-password" required>
+
+    <details class="login__help">
+      <summary>Token qanday olinadi?</summary>
+      <ol>
+        <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> sahifasini oching</li>
+        <li><b>Repository access</b> → <i>Only select repositories</i> → <code>Romchi</code></li>
+        <li><b>Permissions</b> → <i>Repository permissions</i> → <b>Contents</b> = <i>Read and write</i></li>
+        <li><b>Generate token</b> bosing va chiqqan matnni shu yerga nusxalang</li>
+      </ol>
+      <p>Token faqat shu brauzerda saqlanadi va hech qayerga yuborilmaydi.
+         Boshqa odamning kompyuterida ishlatmang.</p>
+    </details>
+
+    <div class="login__repo">
+      <div><label for="owner">Egasi</label><input type="text" id="owner" value="mrxcaly"></div>
+      <div><label for="repo">Repo</label><input type="text" id="repo" value="Romchi"></div>
+      <div><label for="branch">Branch</label><input type="text" id="branch" value="main"></div>
+    </div>
+
+    <button type="submit" class="btn btn--primary btn--block">Kirish</button>
+    <p class="login__error" id="loginError" hidden></p>
+  </form>
+</section>
+
+<!-- ============ PANEL ============ -->
+<div class="app" id="app" hidden>
+
+  <header class="topbar">
+    <div class="topbar__brand">
+      <span class="topbar__mark" aria-hidden="true">
+        <svg viewBox="0 0 100 100" fill="currentColor">
+          <path d="M50 64C44 44 28 28 10 30c2 18 16 30 40 34Z"/>
+          <path d="M50 64c6-20 22-36 40-34-2 18-16 30-40 34Z"/>
+          <rect x="8" y="74" width="84" height="18" rx="7"/>
+        </svg>
+      </span>
+      <b>Admin panel</b>
+    </div>
+    <div class="topbar__actions">
+      <span class="topbar__status" id="status"></span>
+      <a class="btn btn--ghost" href="index.html" target="_blank" rel="noopener">Saytni ochish</a>
+      <button type="button" class="btn btn--primary" id="saveBtn">Saqlash</button>
+      <button type="button" class="btn btn--ghost" id="logoutBtn">Chiqish</button>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button type="button" class="tab is-active" data-tab="contact">Aloqa</button>
+    <button type="button" class="tab" data-tab="stats">Statistika</button>
+    <button type="button" class="tab" data-tab="prices">Narxlar</button>
+    <button type="button" class="tab" data-tab="schedule">Dars jadvali</button>
+    <button type="button" class="tab" data-tab="teachers">Ustozlar</button>
+    <button type="button" class="tab" data-tab="gallery">Galereya</button>
+    <button type="button" class="tab" data-tab="leads">Arizalar</button>
+    <button type="button" class="tab" data-tab="settings">Sozlamalar</button>
+  </nav>
+
+  <main class="panes">
+    <section class="pane is-active" id="pane-contact"></section>
+    <section class="pane" id="pane-stats"></section>
+    <section class="pane" id="pane-prices"></section>
+    <section class="pane" id="pane-schedule"></section>
+    <section class="pane" id="pane-teachers"></section>
+    <section class="pane" id="pane-gallery"></section>
+    <section class="pane" id="pane-leads"></section>
+    <section class="pane" id="pane-settings"></section>
+  </main>
+
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="assets/js/admin.js" defer></script>
+</body>
+</html>

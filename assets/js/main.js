@@ -6,6 +6,8 @@
 (function () {
   'use strict';
 
+  function boot() {
+
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var DICT = window.I18N || {};
   var lang = 'uz';
@@ -43,6 +45,9 @@
     });
     document.querySelectorAll('[data-i18n-ph]').forEach(function (el) {
       el.placeholder = t(el.dataset.i18nPh);
+    });
+    document.querySelectorAll('[data-i18n-alt]').forEach(function (el) {
+      el.alt = t(el.dataset.i18nAlt);
     });
     document.querySelectorAll('[data-i18n-content]').forEach(function (el) {
       el.setAttribute('content', t(el.dataset.i18nContent));
@@ -369,15 +374,39 @@
         return;
       }
 
-      /* --- Arizani yuborish joyi ---
-         Hozircha faqat muvaffaqiyat xabari ko'rsatiladi.
-         Telegram botga yoki serverga ulash uchun README'ga qarang. */
-      if (success) {
-        success.hidden = false;
-        success.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
+      var payload = {
+        name: form.querySelector('#name').value.trim(),
+        phone: form.querySelector('#phone').value.trim(),
+        course: form.querySelector('#course').value,
+        note: form.querySelector('#note').value.trim(),
+        lang: lang,
+        page: location.href
+      };
+
+      var btn = form.querySelector('button[type="submit"]');
+      var endpoint = window.LEAD_ENDPOINT || '';
+
+      function finish() {
+        if (btn) { btn.disabled = false; btn.style.opacity = ''; }
+        if (success) {
+          success.hidden = false;
+          success.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
+        }
+        form.reset();
+        setTimeout(function () { if (success) success.hidden = true; }, 8000);
       }
-      form.reset();
-      setTimeout(function () { if (success) success.hidden = true; }, 8000);
+
+      if (!endpoint) { finish(); return; }
+
+      if (btn) { btn.disabled = true; btn.style.opacity = '.6'; }
+
+      /* Apps Script CORS'siz qabul qilishi uchun text/plain bilan yuboriladi */
+      fetch(endpoint, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      }).then(finish, finish);
     });
 
     form.addEventListener('input', function (e) {
@@ -438,5 +467,11 @@
       });
     });
   });
+
+  } /* boot() tugadi */
+
+  /* content.json yuklanguncha kutamiz, so'ng ishga tushamiz */
+  window.RegistonBoot = boot;
+  if (!window.__CONTENT_PENDING__) boot();
 
 })();

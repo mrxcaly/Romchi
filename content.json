@@ -1,0 +1,123 @@
+{
+  "form": {
+    "endpoint": ""
+  },
+  "contact": {
+    "phone": "+998 (00) 000-00-00",
+    "telegram": "@registon_jizzax",
+    "telegramUrl": "https://t.me/",
+    "address": {
+      "uz": "Jizzax shahri, Sharof Rashidov ko‘chasi, 1-uy",
+      "ru": "г. Джизак, ул. Шарофа Рашидова, 1",
+      "en": "Jizzax, Sharof Rashidov street 1"
+    },
+    "hours": {
+      "uz": "Dushanba–Shanba, 08:00–20:00",
+      "ru": "Понедельник–суббота, 08:00–20:00",
+      "en": "Monday–Saturday, 08:00–20:00"
+    },
+    "mapQuery": "Jizzax, Uzbekistan"
+  },
+  "stats": [
+    { "to": 1200, "suffix": { "uz": "+", "ru": "+", "en": "+" },
+      "label": { "uz": "o‘quvchi", "ru": "учеников", "en": "students" } },
+    { "to": 25, "suffix": { "uz": "+", "ru": "+", "en": "+" },
+      "label": { "uz": "ustoz", "ru": "преподавателей", "en": "teachers" } },
+    { "to": 8, "suffix": { "uz": " yil", "ru": " лет", "en": " years" },
+      "label": { "uz": "tajriba", "ru": "опыта", "en": "experience" } },
+    { "to": 95, "suffix": { "uz": "%", "ru": "%", "en": "%" },
+      "label": { "uz": "natija", "ru": "результат", "en": "success rate" } }
+  ],
+  "prices": [
+    {
+      "featured": false,
+      "sum": "450 000",
+      "name": { "uz": "Ingliz tili", "ru": "Английский язык", "en": "English" },
+      "items": [
+        { "uz": "Oyiga 12 ta dars (haftada 3 kun)", "ru": "12 уроков в месяц (3 дня в неделю)", "en": "12 lessons a month (3 days a week)" },
+        { "uz": "Dars davomiyligi — 90 daqiqa", "ru": "Длительность урока — 90 минут", "en": "Lesson length — 90 minutes" },
+        { "uz": "Darslik va materiallar", "ru": "Учебники и материалы", "en": "Textbooks and materials" },
+        { "uz": "Bepul speaking club", "ru": "Бесплатный speaking club", "en": "Free speaking club" }
+      ]
+    },
+    {
+      "featured": true,
+      "sum": "600 000",
+      "name": { "uz": "IELTS intensiv", "ru": "IELTS интенсив", "en": "IELTS intensive" },
+      "items": [
+        { "uz": "Oyiga 16 ta dars (haftada 4 kun)", "ru": "16 уроков в месяц (4 дня в неделю)", "en": "16 lessons a month (4 days a week)" },
+        { "uz": "Har oy mock test va tahlil", "ru": "Ежемесячный mock-тест с разбором", "en": "Monthly mock test with feedback" },
+        { "uz": "Individual speaking mashg‘uloti", "ru": "Индивидуальное занятие speaking", "en": "One-to-one speaking session" },
+        { "uz": "Writing ishlari tekshirilishi", "ru": "Проверка письменных работ", "en": "Written work marked and reviewed" }
+      ]
+    },
+    {
+      "featured": false,
+      "sum": "400 000",
+      "name": { "uz": "Matematika", "ru": "Математика", "en": "Mathematics" },
+      "items": [
+        { "uz": "Oyiga 12 ta dars (haftada 3 kun)", "ru": "12 уроков в месяц (3 дня в неделю)", "en": "12 lessons a month (3 days a week)" },
+        { "uz": "Har hafta test to‘plami", "ru": "Еженедельный сборник тестов", "en": "Weekly test pack" },
+        { "uz": "Qo‘shimcha mashg‘ulot — bepul", "ru": "Дополнительное занятие — бесплатно", "en": "Catch-up session — free" },
+        { "uz": "Ota-onaga oylik hisobot", "ru": "Ежемесячный отчёт родителям", "en": "Monthly report for parents" }
+      ]
+    },
+    {
+      "featured": false,
+      "sum": "350 000",
+      "name": { "uz": "Nemis / Ona tili", "ru": "Немецкий / Родной язык", "en": "German / Native language" },
+      "items": [
+        { "uz": "Oyiga 12 ta dars (haftada 3 kun)", "ru": "12 уроков в месяц (3 дня в неделю)", "en": "12 lessons a month (3 days a week)" },
+        { "uz": "Darslik va materiallar", "ru": "Учебники и материалы", "en": "Textbooks and materials" },
+        { "uz": "Kichik guruh — 10–12 kishi", "ru": "Малая группа — 10–12 человек", "en": "Small group — 10–12 students" },
+        { "uz": "Kurs oxirida sertifikat", "ru": "Сертификат по окончании курса", "en": "Certificate on completion" }
+      ]
+    }
+  ],
+  "discounts": [
+    { "value": "10%", "text": { "uz": "aka-uka, opa-singil birga o‘qisa", "ru": "если братья или сёстры учатся вместе", "en": "when siblings study together" } },
+    { "value": "15%", "text": { "uz": "bir vaqtda ikkita kursga yozilsangiz", "ru": "при записи сразу на два курса", "en": "when you enrol in two courses at once" } },
+    { "value": "20%", "text": { "uz": "kurs to‘lovini bir yo‘la to‘lasangiz", "ru": "при оплате всего курса сразу", "en": "when the full course is paid upfront" } },
+    { "value": "50%", "text": { "uz": "ijtimoiy himoyaga muhtoj oilalar uchun", "ru": "для социально незащищённых семей", "en": "for families in need of social support" } }
+  ],
+  "schedule": [
+    { "course": "en", "time": "09:00–10:30", "days": "mwf", "teacher": "Ustoz ismi", "seats": 4,
+      "level": { "uz": "Beginner (A1)", "ru": "Beginner (A1)", "en": "Beginner (A1)" } },
+    { "course": "en", "time": "17:00–19:00", "days": "tts", "teacher": "Ustoz ismi", "seats": 2,
+      "level": { "uz": "IELTS (B2+)", "ru": "IELTS (B2+)", "en": "IELTS (B2+)" } },
+    { "course": "math", "time": "14:00–15:30", "days": "mwf", "teacher": "Ustoz ismi", "seats": 6,
+      "level": { "uz": "7–9-sinf", "ru": "7–9 класс", "en": "Grades 7–9" } },
+    { "course": "math", "time": "18:00–20:00", "days": "tts", "teacher": "Ustoz ismi", "seats": 0,
+      "level": { "uz": "Abituriyent", "ru": "Абитуриент", "en": "University applicants" } },
+    { "course": "de", "time": "16:00–17:30", "days": "mwf", "teacher": "Ustoz ismi", "seats": 7,
+      "level": { "uz": "A1", "ru": "A1", "en": "A1" } },
+    { "course": "de", "time": "19:00–20:30", "days": "tts", "teacher": "Ustoz ismi", "seats": 3,
+      "level": { "uz": "B1 (Ausbildung)", "ru": "B1 (Ausbildung)", "en": "B1 (Ausbildung)" } },
+    { "course": "uz", "time": "15:00–16:30", "days": "mwf", "teacher": "Ustoz ismi", "seats": 8,
+      "level": { "uz": "Abituriyent", "ru": "Абитуриент", "en": "University applicants" } },
+    { "course": "uz", "time": "10:30–12:00", "days": "tts", "teacher": "Ustoz ismi", "seats": 5,
+      "level": { "uz": "Savodxonlik (5–7-sinf)", "ru": "Грамотность (5–7 класс)", "en": "Literacy (grades 5–7)" } }
+  ],
+  "teachers": [
+    { "name": "Ustoz ismi", "initials": "A.K",
+      "role": { "uz": "Ingliz tili · IELTS", "ru": "Английский · IELTS", "en": "English · IELTS" },
+      "bio": { "uz": "IELTS 8.0. 6 yillik tajriba, 200 dan ortiq o‘quvchi tayyorlagan.", "ru": "IELTS 8.0. Опыт 6 лет, подготовлено более 200 учеников.", "en": "IELTS 8.0. Six years of experience, over 200 students prepared." } },
+    { "name": "Ustoz ismi", "initials": "M.S",
+      "role": { "uz": "Matematika", "ru": "Математика", "en": "Mathematics" },
+      "bio": { "uz": "Oliy toifali o‘qituvchi. Olimpiada va milliy sertifikat guruhlari.", "ru": "Педагог высшей категории. Олимпиадные группы и национальный сертификат.", "en": "Top-category teacher. Olympiad and national certificate groups." } },
+    { "name": "Ustoz ismi", "initials": "D.R",
+      "role": { "uz": "Nemis tili", "ru": "Немецкий язык", "en": "German" },
+      "bio": { "uz": "Goethe C1. Ausbildung va o‘qish uchun hujjat topshirish bo‘yicha maslahatchi.", "ru": "Goethe C1. Консультант по документам для Ausbildung и учёбы.", "en": "Goethe C1. Adviser on documents for Ausbildung and study abroad." } },
+    { "name": "Ustoz ismi", "initials": "N.T",
+      "role": { "uz": "Ona tili va adabiyot", "ru": "Родной язык и литература", "en": "Native language and literature" },
+      "bio": { "uz": "Filologiya magistri. Savodxonlik va insho bo‘yicha mutaxassis.", "ru": "Магистр филологии. Специалист по грамотности и сочинению.", "en": "MA in Philology. Specialist in literacy and essay writing." } }
+  ],
+  "gallery": [
+    { "src": "", "caption": { "uz": "Ingliz tili darsi", "ru": "Урок английского", "en": "English lesson" } },
+    { "src": "", "caption": { "uz": "Speaking club", "ru": "Speaking club", "en": "Speaking club" } },
+    { "src": "", "caption": { "uz": "Matematika sinfi", "ru": "Кабинет математики", "en": "Mathematics classroom" } },
+    { "src": "", "caption": { "uz": "Sertifikat topshirish", "ru": "Вручение сертификатов", "en": "Certificate ceremony" } },
+    { "src": "", "caption": { "uz": "Ochiq dars", "ru": "Открытый урок", "en": "Open lesson" } },
+    { "src": "", "caption": { "uz": "Markaz binosi", "ru": "Здание центра", "en": "Our building" } }
+  ]
+}

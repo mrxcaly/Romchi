@@ -29,6 +29,9 @@
 
 *,*::before,*::after{ box-sizing:border-box; }
 
+/* hidden atributi har doim kuchda bo'lsin — jadval filtri va lightbox uchun muhim */
+[hidden]{ display:none !important; }
+
 html{ scroll-behavior:smooth; scroll-padding-top:88px; }
 
 body{
