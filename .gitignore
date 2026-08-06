@@ -39,3 +39,14 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/src/generated/prisma
+
+# user-uploaded content (server-only, not part of the repo)
+/public/uploads
+
+# AI tooling / editor skill caches (not part of the app)
+/.agents/
+/.claude/
+/.windsurf/
+skills-lock.json

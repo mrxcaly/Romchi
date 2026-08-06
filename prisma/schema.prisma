@@ -1,0 +1,131 @@
+// Registon Jizzax filiali — ma'lumotlar sxemasi
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  STUDENT
+  TEACHER
+  DIRECTOR
+}
+
+enum VisitStatus {
+  PENDING
+  ARRIVED
+  CANCELLED
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  CLOSED
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         Role
+  isApproved   Boolean  @default(false)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+
+  visitRequestsAsStudent VisitRequest[] @relation("StudentVisitRequests")
+  visitRequestsAsTeacher VisitRequest[] @relation("TeacherVisitRequests")
+  auditLogs              AuditLog[]
+
+  @@index([role])
+}
+
+model Direction {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  createdAt DateTime @default(now())
+
+  levels Level[]
+}
+
+model Level {
+  id          String    @id @default(cuid())
+  name        String
+  directionId String
+  direction   Direction @relation(fields: [directionId], references: [id], onDelete: Cascade)
+  createdAt   DateTime  @default(now())
+
+  visitRequests VisitRequest[]
+
+  @@unique([directionId, name])
+}
+
+model VisitRequest {
+  id        String      @id @default(cuid())
+  studentId String
+  student   User        @relation("StudentVisitRequests", fields: [studentId], references: [id], onDelete: Cascade)
+  teacherId String
+  teacher   User        @relation("TeacherVisitRequests", fields: [teacherId], references: [id], onDelete: Cascade)
+  levelId   String
+  level     Level       @relation(fields: [levelId], references: [id])
+  status    VisitStatus @default(PENDING)
+  createdAt DateTime    @default(now())
+  arrivedAt DateTime?
+
+  @@index([teacherId, status])
+  @@index([studentId])
+}
+
+model Lead {
+  id        String     @id @default(cuid())
+  name      String
+  phone     String
+  message   String?
+  status    LeadStatus @default(NEW)
+  createdAt DateTime   @default(now())
+}
+
+model SiteContent {
+  id           String   @id @default(cuid())
+  heroTitle    String
+  heroSubtitle String
+  aboutText    String
+  address      String
+  phone        String
+  mapUrl       String?
+  updatedAt    DateTime @updatedAt
+}
+
+model Testimonial {
+  id         String   @id @default(cuid())
+  authorName String
+  text       String
+  createdAt  DateTime @default(now())
+}
+
+model GalleryImage {
+  id        String   @id @default(cuid())
+  imagePath String
+  caption   String?
+  createdAt DateTime @default(now())
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String
+  actor     User     @relation(fields: [actorId], references: [id])
+  action    String
+  entity    String
+  entityId  String?
+  field     String?
+  oldValue  String?
+  newValue  String?
+  createdAt DateTime @default(now())
+
+  @@index([entity, entityId])
+}

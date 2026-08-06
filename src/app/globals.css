@@ -1,6 +1,37 @@
+@import "tailwindcss";
+
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #1e0f07;
+
+  /* Registon brend palitrasi — logotipdan olingan */
+  --registon-orange: #f4652b;
+  --registon-orange-dark: #d9481a;
+  --registon-orange-deep: #b93a12;
+  --registon-orange-soft: #ff8b54;
+  --registon-cream: #fff4ee;
+  --registon-cream-2: #ffe9de;
+  --registon-ink: #1e0f07;
+  --registon-ink-2: #3b2419;
+  --registon-muted: #7a5a49;
+  --registon-footer: #150a04;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-registon-orange: var(--registon-orange);
+  --color-registon-orange-dark: var(--registon-orange-dark);
+  --color-registon-orange-deep: var(--registon-orange-deep);
+  --color-registon-orange-soft: var(--registon-orange-soft);
+  --color-registon-cream: var(--registon-cream);
+  --color-registon-cream-2: var(--registon-cream-2);
+  --color-registon-ink: var(--registon-ink);
+  --color-registon-ink-2: var(--registon-ink-2);
+  --color-registon-muted: var(--registon-muted);
+  --color-registon-footer: var(--registon-footer);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -10,40 +41,40 @@
   }
 }
 
-html {
-  height: 100%;
-}
-
-html,
 body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  color: var(--foreground);
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+html {
+  scroll-behavior: smooth;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.reveal.is-visible {
+  animation: reveal-in 0.7s cubic-bezier(0.22, 0.85, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    animation: none;
   }
 }
